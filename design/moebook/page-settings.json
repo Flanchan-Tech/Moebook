@@ -1,0 +1,65 @@
+{
+  "screens": {
+    "library.html": {
+      "original": {
+        "kind": "framed",
+        "size": "454x908"
+      }
+    },
+    "drawer.html": {
+      "original": {
+        "kind": "framed",
+        "size": "454x908"
+      }
+    },
+    "reader.html": {
+      "original": {
+        "kind": "framed",
+        "size": "454x908"
+      }
+    },
+    "notes.html": {
+      "original": {
+        "kind": "framed",
+        "size": "454x908"
+      }
+    },
+    "folders.html": {
+      "original": {
+        "kind": "framed",
+        "size": "454x908"
+      }
+    },
+    "note-new.html": {
+      "original": {
+        "kind": "framed",
+        "size": "454x908"
+      }
+    },
+    "stats.html": {
+      "original": {
+        "kind": "framed",
+        "size": "454x908"
+      }
+    },
+    "settings.html": {
+      "original": {
+        "kind": "framed",
+        "size": "454x908"
+      }
+    },
+    "settings-dark.html": {
+      "original": {
+        "kind": "framed",
+        "size": "454x908"
+      }
+    },
+    "import.html": {
+      "original": {
+        "kind": "framed",
+        "size": "454x908"
+      }
+    }
+  },
+  "format": "dsh-design-studio/page-settings@1"
+}

@@ -1,0 +1,107 @@
+/* Android phone frame — stage, bezel, punch-hole camera. Selectors are scoped to .android-phone-frame. */
+.android-phone-frame {
+  position: relative;
+  width: 454px;
+  height: 908px;
+  box-sizing: border-box;
+  padding: 18px;
+  border-radius: 34px;
+  background:
+    radial-gradient(110% 80% at 18% 0%, #f6f2e8 0%, #eae5da 46%, #dcd5c7 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.android-phone-frame .a-phone {
+  position: relative;
+  width: 418px;
+  height: 872px;
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 48px;
+  background:
+    linear-gradient(145deg, #3b3f39 0%, #1f221f 28%, #141614 64%, #2a2d28 100%);
+  box-shadow:
+    0 40px 62px -28px rgb(30 32 27 / .55),
+    0 12px 24px rgb(30 32 27 / .22),
+    inset 0 0 0 1.5px rgb(255 255 255 / .10),
+    inset 0 0 0 3px rgb(0 0 0 / .35);
+}
+
+.android-phone-frame .a-screen {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #f6f2e9;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .28);
+}
+
+.android-phone-frame .a-slot {
+  position: relative;
+  z-index: 1;
+  width: 390px;
+  height: 844px;
+  box-sizing: border-box;
+}
+
+.android-phone-frame .a-slot > span {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: #8c8679;
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+
+.android-phone-frame .a-camera {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 34%, #3a4b59 0 12%, #0b1014 38%, #020303 74%);
+  box-shadow:
+    0 0 0 1.4px rgb(255 255 255 / .09),
+    0 0 0 2.6px rgb(0 0 0 / .7);
+  pointer-events: none;
+}
+
+.android-phone-frame .a-key {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  width: 4px;
+  background: linear-gradient(180deg, #4b4f48, #262924 45%, #171916);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08);
+}
+
+.android-phone-frame .a-key-vol {
+  left: -2px;
+  top: 182px;
+  height: 88px;
+  border-radius: 3px 0 0 3px;
+}
+
+.android-phone-frame .a-key-power {
+  right: -2px;
+  top: 226px;
+  height: 62px;
+  border-radius: 0 3px 3px 0;
+}
+
+@media (max-width: 520px) {
+  .android-phone-frame {
+    transform-origin: top center;
+  }
+}

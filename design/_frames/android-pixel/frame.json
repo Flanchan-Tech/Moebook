@@ -1,0 +1,18 @@
+{
+  "id": "android-pixel",
+  "name": "Android 手机",
+  "nameEn": "Android phone",
+  "desc": "现代 Android 直屏手机：窄边框、居中挖孔前摄、侧边按键，适合原生 Android / Material 3 应用界面。",
+  "size": [454, 908],
+  "css": ["frame.css"],
+  "frames": [
+    {
+      "id": "phone",
+      "file": "phone.html",
+      "name": "手机屏幕",
+      "slots": {
+        "main": "应用界面，390×844，内容自绘状态栏与手势条"
+      }
+    }
+  ]
+}

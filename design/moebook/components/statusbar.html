@@ -1,0 +1,25 @@
+<div class="statusbar" data-variant="{{variant | }}" aria-hidden="true">
+  <span class="statusbar-time">21:07</span>
+  <span class="statusbar-icons">
+    <svg class="sb-signal" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg class="sb-wifi" viewBox="0 0 18 13" aria-hidden="true"><path d="M1.2 4.4a11.8 11.8 0 0 1 15.6 0M4 7.2a7.7 7.7 0 0 1 10 0M6.8 10a3.5 3.5 0 0 1 4.4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="12" r="1.1" fill="currentColor"/></svg>
+    <svg class="sb-battery" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/><rect x="3" y="3" width="14" height="6" rx="1.5" fill="currentColor"/><path d="M22.4 4.4v3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>
+  </span>
+</div>
+<style>
+  .statusbar[data-variant="drawer"] {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 60;
+    background: var(--color-glass-strong);
+    border-bottom: 1px solid var(--color-line-subtle);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  .statusbar[data-variant="reader"] {
+    color: var(--reader-text);
+  }
+</style>

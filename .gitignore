@@ -1,0 +1,21 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+/app/build/
+/run/
+*.log
+/.kotlin/
+
+# Build outputs and signing material belong in Releases, not in git.
+/dist/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties

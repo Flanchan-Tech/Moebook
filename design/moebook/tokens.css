@@ -1,0 +1,163 @@
+/* 萌书-Moebook · Material 3 设计变量
+   主题：竹青（brand seed #2F6A57） + 柿橙（accent） + 暖纸白（surface）
+   所有屏幕共用；改主题色时优先改这里。 */
+/* dsh-fonts: noto-serif-sc | 设计台字体库（SIL OFL 1.1，免费可商用），文件在 dsh-fonts/。这段由设计台管，别手改 */
+@font-face { font-family: "Noto Serif SC"; src: url("dsh-fonts/noto-serif-sc.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+/* /dsh-fonts */
+:root {
+  color-scheme: light;
+
+  /* ── 颜色：Material 3 角色 ───────────────────────────── */
+  --color-bg: #f6f1e7;
+  --color-surface: #fffdf8;
+  --color-surface-2: #efe8dc;
+  --color-surface-3: #e8dfd1;
+  --color-text: #25231e;
+  --color-text-soft: #4a463f;
+  --color-muted: #666055;
+  --color-line: #e3dacb;
+  --color-line-subtle: rgb(50 44 30 / 0.07);
+
+  --color-primary: #2f6a57;
+  --color-primary-strong: #275b4a;
+  --color-primary-ink: #fffdf8;
+  --color-primary-soft: #dcece3;
+  --color-primary-soft-2: #edf5f0;
+  --color-on-primary-container: #173e32;
+
+  --color-accent: #b45d32;
+  --color-accent-soft: #f6dfd1;
+  --color-accent-ink: #4b2414;
+
+  --color-success: #3f7654;
+  --color-success-soft: #dcebdd;
+  --color-warning: #7a5719;
+  --color-warning-soft: #f4e6c8;
+  --color-danger: #ad4138;
+  --color-danger-soft: #f6dedb;
+
+  /* 磨玻璃与浮层 */
+  --color-glass: rgb(255 252 246 / 0.74);
+  --color-glass-strong: rgb(255 252 246 / 0.86);
+  --color-glass-dark: rgb(28 32 28 / 0.72);
+  --color-scrim: rgb(20 24 20 / 0.34);
+  --color-scrim-strong: rgb(20 24 20 / 0.46);
+  --color-nav-active: #173e32;
+
+  /* 阅读纸色（默认「米黄」） */
+  --reader-bg: #f4ead7;
+  --reader-text: #2e291f;
+  --reader-muted: #7b705e;
+  --reader-selection: #e8d3a8;
+
+  /* ── 字体 ───────────────────────────────────────────── */
+  --font-sans: "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-reading: var(--font-serif);
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* ── 字号阶梯 ───────────────────────────────────────── */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-display: 40px;
+
+  /* ── 间距（4 / 8 网格） ─────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+
+  /* ── 圆角（M3 shape scale） ─────────────────────────── */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-full: 999px;
+
+  /* ── 阴影 ───────────────────────────────────────────── */
+  --shadow-xs: 0 1px 2px rgb(47 40 28 / 0.06);
+  --shadow-sm: 0 1px 2px rgb(47 40 28 / 0.05), 0 4px 10px rgb(47 40 28 / 0.05);
+  --shadow-md: 0 2px 4px rgb(47 40 28 / 0.05), 0 12px 28px rgb(47 40 28 / 0.09);
+  --shadow-lg: 0 4px 10px rgb(47 40 28 / 0.06), 0 28px 60px -18px rgb(47 40 28 / 0.24);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.55);
+
+  /* ── 动效 ───────────────────────────────────────────── */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-sheet: 320ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* ── 布局基准 ───────────────────────────────────────── */
+  --viewport-w: 390px;
+  --viewport-h: 844px;
+  --status-h: 24px;
+  --topbar-h: 56px;
+  --nav-h: 20px;
+  --page-pad: 16px;
+}
+
+/* 深色：<html data-theme="dark"> 或应用内 [data-theme="dark"] */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #151816;
+  --color-surface: #1d221e;
+  --color-surface-2: #252b26;
+  --color-surface-3: #2d342e;
+  --color-text: #ede9de;
+  --color-text-soft: #c9c5bb;
+  --color-muted: #a6a399;
+  --color-line: #343b35;
+  --color-line-subtle: rgb(255 255 255 / 0.08);
+  --color-primary: #79c1a3;
+  --color-primary-strong: #95d4b8;
+  --color-primary-ink: #10261e;
+  --color-primary-soft: #23382e;
+  --color-primary-soft-2: #1c2a23;
+  --color-on-primary-container: #c0e8d5;
+  --color-accent: #e2a17d;
+  --color-accent-soft: #3f2c22;
+  --color-accent-ink: #ffd7bf;
+  --color-success: #8ac59c;
+  --color-success-soft: #24382b;
+  --color-warning: #dbb86e;
+  --color-warning-soft: #392f1d;
+  --color-danger: #ef938a;
+  --color-danger-soft: #402522;
+  --color-glass: rgb(28 33 29 / 0.72);
+  --color-glass-strong: rgb(28 33 29 / 0.86);
+  --color-glass-dark: rgb(20 23 20 / 0.78);
+  --color-scrim: rgb(0 0 0 / 0.45);
+  --color-scrim-strong: rgb(0 0 0 / 0.58);
+  --color-nav-active: #c0e8d5;
+  --reader-bg: #171b18;
+  --reader-text: #d9d2c4;
+  --reader-muted: #9c978b;
+  --reader-selection: #3b4632;
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.24);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.22), 0 4px 10px rgb(0 0 0 / 0.18);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.22), 0 12px 28px rgb(0 0 0 / 0.28);
+  --shadow-lg: 0 4px 10px rgb(0 0 0 / 0.24), 0 28px 60px -18px rgb(0 0 0 / 0.62);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-sheet: 0ms;
+  }
+}
