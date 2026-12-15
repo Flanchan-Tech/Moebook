@@ -1,11 +1,23 @@
 # 萌书 · Moebook
 
+[![Release](https://img.shields.io/github/v/release/Flanchan-Tech/Moebook?label=release)](https://github.com/Flanchan-Tech/Moebook/releases)
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-blue)](LICENSE)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com/about/versions/oreo)
+
 一个离线优先的原生 Android 阅读器，使用 **Kotlin + Jetpack Compose + Material 3** 实现。  
 界面来自本仓库 `design/moebook/` 中的 15 屏可点击设计稿，阅读数据保存在应用私有目录，不依赖账号或云服务。
 
-> 当前版本：**1.4.0**，可编译、可安装；核心流程已在 Android 16（API 36）模拟器与 Android 13 真机上手动走通。  
+**Moebook** is an offline-first Android reader built with Kotlin + Jetpack Compose. It imports EPUB / TXT / PDF / MOBI / DOCX, and includes notes, bookmarks, reading statistics, OCR-based PDF text extraction, custom library sorting, and a Chinese / English / 日本語 interface.
+
+> 当前版本：**1.4.0** · Android 8.0+ · 简体中文 / English / 日本語  
 > 项目主页：[github.com/Flanchan-Tech/Moebook](https://github.com/Flanchan-Tech/Moebook)  
-> 仓库同时保留设计稿和方案文档：[`design/moebook/`](design/moebook/) 与 [`方案.md`](方案.md)。
+> 设计稿与详细方案：[`design/moebook/`](design/moebook/) 与 [`方案.md`](方案.md)
+
+## 下载
+
+- 最新 APK 与 SHA-256 校验文件见 [GitHub Releases](https://github.com/Flanchan-Tech/Moebook/releases/latest)，首个公开版本为 **v1.4.0**。
+- 当前发布包为 **debug 签名**，适合安装体验和测试；正式上架前需要配置 release 签名。
+- 也可以按照下方「构建」章节从源码编译。
 
 ### 1.4.0 更新
 
@@ -14,7 +26,6 @@
   - 点击排序标签切换为「自定义」，每本书封面右上角出现拖拽手柄；拖动后可任意调整顺序；再点一次切回「最近阅读」；
   - 自定义顺序会持久化，新增的书自动追加到末尾；书库搜索沿用当前排序。
 - **三种界面语言**：设置页新增「语言 / Language / 言語」分段，可即时切换 **简体中文 / English / 日本語**，不需要重启应用；语言设置会保存，且「还原设置」会恢复为中文。
-- GitHub 仓库地址已替换为真实项目地址；本地仓库已初始化并提交了一版基线。
 - 依赖新增 Reorderable 3.0.0（Apache 2.0），用于书库网格拖拽排序。
 
 ### 1.3.0 更新
@@ -116,8 +127,6 @@ app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-> APK 体积较大，`dist/` 与所有 `*.apk` 都已在 `.gitignore` 中排除。发布时请把构建产物作为 GitHub Releases 附件上传，而不是提交进 git 仓库。
-
 首次启动会在书库放入 4 篇公版古文示例（桃花源记、陋室铭、爱莲说、记承天寺夜游），可在书库中长按删除。需要重新体验首次启动时：
 
 ```bash
@@ -125,6 +134,8 @@ adb shell pm clear com.moebook.app
 ```
 
 > 路径包含中文时不要移除 `gradle.properties` 中的 `android.overridePathCheck=true`；这是 Android 构建插件对非 ASCII 工程路径的绕过检查。
+
+推送 `v*` 标签会触发 `.github/workflows/release.yml`：在 GitHub Actions 中运行单元测试、构建 debug APK，并把 APK 与 SHA-256 校验文件发布到 GitHub Releases。
 
 ## 导入与导出
 
@@ -224,7 +235,7 @@ app/src/main/java/com/moebook/app/
 - 切换语言只更新 `Loc.language`（Compose state），界面即时刷新；选择的语言保存在 `AppSettings.language`，不需要系统级重启。
 - 书库排序模式与自定义顺序保存在 `moebook.json` 的 `librarySortMode` / `libraryOrder`；排序函数与回退策略在 `data/LibraryOrder.kt`，并有 JVM 单测。
 
-## 首版范围与已知限制
+## 已知限制
 
 - 书库封面当前只使用生成式「一字封面」，不会从 EPUB / PDF 中提取真实封面。
 - 自定义排序模式没有单独的「恢复默认顺序」按钮：切回「最近阅读」即可按时间查看；再次切回「自定义」会恢复保存的拖拽顺序。新增书籍追加到自定义顺序末尾。
@@ -244,9 +255,12 @@ app/src/main/java/com/moebook/app/
 - 没有云同步、账号、听书或书源抓取；这些不在首版设计范围内。
 - 书籍搜索只匹配书名、作者和格式，不搜索 EPUB / TXT 正文；摘记搜索匹配标题、正文、书摘、书名、章节和收藏夹名称，不做拼音或模糊纠错。
 - 「还原设置」只恢复偏好设置，不会清空书籍、摘记、收藏夹、书签或阅读统计；这不是恢复出厂的数据清理入口。
-- 设置页的 GitHub 地址已指向真实仓库 `https://github.com/Flanchan-Tech/Moebook`。
 - APK 是 **debug 签名**，可直接安装测试；上架或分发前需要配置正式签名和 release 构建。
 - 存储使用 JSON 文件而不是设计建议中的 Room / DataStore；首版规模下足够，书籍和摘记数量变大后建议迁移到 Room 并补充数据库迁移测试。
+
+## 反馈与贡献
+
+欢迎在 [Issues](https://github.com/Flanchan-Tech/Moebook/issues) 报告问题、提出建议或分享使用体验。
 
 ## 许可
 
